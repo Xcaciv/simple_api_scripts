@@ -423,7 +423,7 @@ def main():
 
     parser.add_argument('-q', '--jql', type=str_base64_decoded, help='JQL Query Language (JQL) query. Can be Base64 encoded or encolsed in double quotes with single quotes in the query')
 
-    parser.add_argument('-f', '--file_name', type=str_filename default="jira_output.csv", help='Name of the CSV file to save the data. Default is jira_output.csv')
+    parser.add_argument('-f', '--file_name', type=str_filename, default="jira_output.csv", help='Name of the CSV file to save the data. Default is jira_output.csv')
     
     parser.add_argument('--fields', nargs='+', default=["summary","description","status","assignee","reporter","created"], help='Fields to be returned from Jira. Default is ["key","summary","status","assignee","reporter","created","ip_address"]')
     parser.add_argument('--page_size', type=int, default=100, help='Page size for the Jira query. Default is 100')
