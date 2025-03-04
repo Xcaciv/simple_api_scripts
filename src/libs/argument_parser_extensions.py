@@ -69,10 +69,13 @@ def validate_ip_address_list(value):
     Raises:
         ArgumentError: If the input string does not match the pattern of valid IP addresses.
     """
-    pattern = re.compile(r'^\d{1,3}(\.\d{1,3}){3}(/\d{1,2})?[\s,]*$')
-    if not pattern.match(value):
+    ip_regex = r'\d{1,3}(\.\d{1,3}){3}(/\d{1,2})?'
+    list_pattern = re.compile(ip_regex + r'^[\s,]*$')
+    if not list_pattern.match(value):
         raise ArgumentError(f"Invalid list of IP addresses in input: {value}")
-    return value
+    
+    pattern = re.compile(ip_regex)
+    return ','.join(pattern.findall(value))
 
 def str_base64_decoded(value):
     """
