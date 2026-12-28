@@ -28,6 +28,11 @@ class TestValidateIpAddressList(TestCase):
         with self.assertRaises(ArgumentError):
             validate_ip_address_list("256.256.256.256")
 
+    def test_invalid_entry_in_list(self):
+        for entry in ("10.0.0.256", "10.0.0.1/33", "not-an-ip"):
+            with self.subTest(entry=entry), self.assertRaises(ArgumentError):
+                validate_ip_address_list(f"192.168.1.1, {entry}, 10.0.0.2")
+
     def test_invalid_format(self):
         with self.assertRaises(ArgumentError):
             validate_ip_address_list("not an ip")
