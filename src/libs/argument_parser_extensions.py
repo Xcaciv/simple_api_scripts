@@ -1,5 +1,6 @@
 from argparse import ArgumentError
 import base64
+from ipaddress import IPv4Interface
 import re
 
 def str_string_without_markup(value):
@@ -53,26 +54,21 @@ def str_alnum_eq(value):
     return ''.join(pattern.findall(value))
 
 def validate_ip_address_list(value):
+    """Validate comma- or whitespace-separated IPv4 addresses with optional prefixes.
+
+    Return a comma-separated string, preserving host addresses and explicit prefixes.
+    Raise ArgumentError if the list is empty or any entry is invalid.
     """
-    Validates a string containing a list of IP addresses.
+    addresses = value.replace(',', ' ').split()
+    if not addresses:
+        raise ArgumentError(None, "Expected at least one IPv4 address")
 
-    The function checks if the input string matches the pattern of valid IP addresses.
-    Each IP address can optionally be followed by a subnet mask (e.g., /24).
-    IP addresses can be separated by spaces or commas.
-
-    Args:
-        value (str): The input string containing the list of IP addresses.
-
-    Returns:
-        str: The validated input string.
-
-    Raises:
-        ArgumentError: If the input string does not match the pattern of valid IP addresses.
-    """
-    pattern = re.compile(r'^\d{1,3}(\.\d{1,3}){3}(/\d{1,2})?[\s,]*$')
-    if not pattern.match(value):
-        raise ArgumentError(f"Invalid list of IP addresses in input: {value}")
-    return value
+    for address in addresses:
+        try:
+            IPv4Interface(address)
+        except ValueError as error:
+            raise ArgumentError(None, f"Invalid IPv4 address or prefix: {address}") from error
+    return ','.join(addresses)
 
 def str_base64_decoded(value):
     """
